@@ -6,39 +6,16 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-
 </head>
 <body>
-
-    <div class="container">
-        <div class="navbar">
-            <div class="logo">
-                <a href="index.html"><img src="images/logo.png" width="125px"></a>
-            </div>
-            <nav>
-                <ul id="MenuItems">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="produk.html">Products</a></li>
-                    <li><a href="">About</a></li>
-                    <li><a href="">Contact</a></li>
-                    <li><a href="akun.html">Account</a></li>
-                </ul>
-            </nav>
-            <a href="cart.html">
-                <img src="images/cart.png" width="30px" height="30px">
-                <span id="cartBadge">0</span>
-            </a>
-            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
-        </div>
-    </div>
 
     <!-- -------- account page ----------->
     <div class="account-page">
         <div class="container">
             <div class="row">
-                <div class="col-2">
-                    <img src="images/image 1.png" width="100%">
-                </div>
+                <!-- <div class="col-2">
+                    <img src="images/img.png" width="100%">
+                </div> -->
 
                 <div class="col-2">
                    <div class="form-container">
@@ -48,19 +25,33 @@
                         <hr id="Indicator">
                     </div>
 
-                    <form id="LoginForm">
-                        <input type="text" placeholder="Username">
-                        <input type="password" placeholder="Password">
-                        <button type="submit" class="btn">Login</button>
-                        <a href="">Forgot password</a>
-                    </form>
-
+                    <!-- REGISTER FORM -->
                     <form id="RegForm">
                         <input type="text" placeholder="Username">
                         <input type="email" placeholder="Email">
                         <input type="password" placeholder="Password">
                         <button type="submit" class="btn">Register</button>
                     </form>
+
+                    <!-- LOGIN FORM -->
+                    <form id="LoginForm">
+                        <input type="text" placeholder="Username">
+                        <input type="password" placeholder="Password">
+                        <button type="submit" class="btn">Login</button>
+                        <a href="">Forgot password</a>
+
+                        <!-- Ikon login sosial -->
+                        <div class="social-login">
+                            <p>or login with social platforms</p>
+                            <div class="social-icons">
+                                <a href="#" class="icon google"><i class="fa fa-google"></i></a>
+                                <a href="#" class="icon facebook"><i class="fa fa-facebook"></i></a>
+                                <a href="#" class="icon github"><i class="fa fa-github"></i></a>
+                                <a href="#" class="icon linkedin"><i class="fa fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </form>
+
                    </div>
                 </div>
             </div>
@@ -68,66 +59,7 @@
     </div>
 
 
-    <!-- -------- footer ----------->
-    <div class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="footer-col-1">
-                    <h3>Download Our App</h3>
-                    <p>Download App for Android and ios mobile phone</p>
-                    <div class="app-logo">
-                        <img src="images/play-store.png">
-                        <img src="images/app-store.png">
-                    </div>
-                </div>
-                <div class="footer-col-2">
-                    <img src="images/CODESTORE.png">
-                    <p>Our Purpose Is To Sustainably Make the Pleasure and Benefits of Sports Accessible to the Many. </p>
-                </div>
-                <div class="footer-col-3">
-                    <h3>Useful Links</h3>
-                    <ul>
-                      <li>Coupons</li>
-                      <li>Blog Post</li>
-                      <li>Return Policy</li>
-                      <li>Join Affiliate</li>
-                    </ul>
-                </div>                  
-                <div class="footer-col-4">
-                    <h3>Follow us</h3>
-                    <ul>
-                      <li>Facebook</li>
-                      <li>Tik Tok</li>
-                      <li>Instagram</li>
-                      <li>Telegram</li>
-                    </ul>
-                </div>                  
-            </div>
-            <hr>
-            <p class="copyright">Copyright 2025 - Easy Tutorials</p>
-        </div>
-    </div>
-
-
-    <!-- --------js for toggle menu--------- -->
-    <script>
-        var MenuItems = document.getElementById("MenuItems");
-
-        MenuItems.style.maxHeight = "0px";
-
-        function menutoggle(){
-            if(MenuItems.style.maxHeight == "0px")
-            {
-                MenuItems.style.maxHeight = "200px";
-            }
-            else
-            {
-                MenuItems.style.maxHeight = "0px";
-            }
-        }
-    </script>
-
-        <!-- --------js for toggle menu--------- -->
+    <!-- --------js for toggle login/register--------- -->
     <script>
         var LoginForm = document.getElementById("LoginForm")
         var RegForm = document.getElementById("RegForm")
@@ -144,11 +76,60 @@
                 LoginForm.style.transform = "translateX(300px)"
                 Indicator.style.transform = "translateX(0px)"
             }
-
     </script>
 
-    <script src="javascript"></script>
 
+    <!-- login & daftar -->
+    <script>
+    document.getElementById("LoginForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        localStorage.setItem("isLoggedIn", "true");
+    
+        const returnUrl = localStorage.getItem("returnUrl");
+        if(returnUrl){
+            window.location.href = returnUrl;
+            localStorage.removeItem("returnUrl");
+        } else {
+            window.location.href = "index.html";
+        }
+    });
+    
+    document.getElementById("RegForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        localStorage.setItem("isLoggedIn", "true");
+    
+        const returnUrl = localStorage.getItem("returnUrl");
+        if(returnUrl){
+            window.location.href = returnUrl;
+            localStorage.removeItem("returnUrl");
+        } else {
+            window.location.href = "index.html";
+        }
+    });
+    </script>
 
+    <script>
+    // =============== POPUP LOGIN HANDLER ===============
+        function openModal() {
+          const modal = document.getElementById("loginModal");
+          if (modal) modal.style.display = "flex";
+        }
+        
+        function closeModal() {
+          const modal = document.getElementById("loginModal");
+          if (modal) modal.style.display = "none";
+        }
+        
+        // tutup popup kalau klik area luar
+        window.addEventListener("click", function(e){
+          const modal = document.getElementById("loginModal");
+          if (e.target === modal) {
+            closeModal();
+          }
+        });
+        </script>
+    
+
+    <script src="src/cart.js"></script>
 </body>
 </html>
